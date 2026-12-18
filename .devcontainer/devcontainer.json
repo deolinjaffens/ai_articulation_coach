@@ -1,0 +1,19 @@
+{
+  "name": "AI Articulation Coach Backend",
+  "dockerComposeFile": "../compose.yaml",
+  "service": "app",
+  "workspaceFolder": "/workspace",
+  "runServices": ["db", "app"],
+  "shutdownAction": "stopCompose",
+  "forwardPorts": [8080, 5432],
+  "portsAttributes": {
+    "8080": {
+      "label": "Spring Boot API",
+      "onAutoForward": "notify"
+    },
+    "5432": {
+      "label": "PostgreSQL"
+    }
+  },
+  "remoteUser": "root"
+}
